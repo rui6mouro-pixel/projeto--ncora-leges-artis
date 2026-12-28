@@ -1,0 +1,116 @@
+{
+  "version": "0.1.0",
+  "status": "draft-not-validated",
+  "statuses": [
+    "yes",
+    "partial",
+    "no",
+    "unknown",
+    "na"
+  ],
+  "items": [
+    {
+      "id": "A01",
+      "pt": "Plano de cuidados documentado e centrado na pessoa",
+      "en": "Documented, person-centred care plan",
+      "evpt": "Existe uma versão datada e os objetivos acordados estão identificados?",
+      "even": "Is there a dated version with agreed goals?",
+      "src": [
+        "APA-2024",
+        "NICE-CG78"
+      ]
+    },
+    {
+      "id": "A02",
+      "pt": "Informação clara sobre diagnóstico e tratamento",
+      "en": "Clear information about diagnosis and treatment",
+      "evpt": "Há registo de discussão colaborativa e de oportunidades para esclarecimento?",
+      "even": "Is a collaborative discussion and opportunity for questions documented?",
+      "src": [
+        "APA-2024"
+      ]
+    },
+    {
+      "id": "A03",
+      "pt": "Plano de crise preparado em colaboração",
+      "en": "Collaboratively prepared crisis plan",
+      "evpt": "Regista sinais ou precipitantes individualizados, estratégias e contactos?",
+      "even": "Does it record individual warning signs or triggers, strategies and contacts?",
+      "src": [
+        "NICE-CG78"
+      ]
+    },
+    {
+      "id": "A04",
+      "pt": "Acesso ao apoio e continuidade dos cuidados",
+      "en": "Access to support and continuity of care",
+      "evpt": "Estão claros o serviço responsável, os contactos fora de horas e a transição entre serviços?",
+      "even": "Are the responsible service, out-of-hours contacts and transitions clear?",
+      "src": [
+        "NICE-CG78"
+      ]
+    },
+    {
+      "id": "A05",
+      "pt": "Rede de apoio, consentimento e limites",
+      "en": "Support network, consent and boundaries",
+      "evpt": "A pessoa pôde escolher quem envolver e delimitar a partilha de informação?",
+      "even": "Could the person decide whom to involve and set information-sharing boundaries?",
+      "src": [
+        "NICE-CG78",
+        "UN-CRPD12"
+      ]
+    },
+    {
+      "id": "A06",
+      "pt": "Acesso a psicoterapia estruturada",
+      "en": "Access to structured psychotherapy",
+      "evpt": "Existe proposta ou encaminhamento documentado, com barreiras e alternativas discutidas?",
+      "even": "Is there a documented offer or referral, with barriers and alternatives discussed?",
+      "src": [
+        "APA-2024"
+      ]
+    },
+    {
+      "id": "A07",
+      "pt": "Revisão após crise",
+      "en": "Post-crisis review",
+      "evpt": "Está prevista revisão com a pessoa, atualização do plano e seguimento acordado?",
+      "even": "Is a review with the person, plan update and agreed follow-up arranged?",
+      "src": [
+        "NICE-CG78"
+      ]
+    },
+    {
+      "id": "A08",
+      "pt": "Apoio ao exercício da vontade e dos direitos",
+      "en": "Support for exercising will, preferences and rights",
+      "evpt": "Existe acesso à informação sobre apoio à decisão e mecanismos legais locais?",
+      "even": "Is information available about decision support and local legal mechanisms?",
+      "src": [
+        "WHO-QR",
+        "UN-CRPD12"
+      ]
+    },
+    {
+      "id": "A09",
+      "pt": "Ausência de exclusão automática pelo diagnóstico",
+      "en": "No automatic exclusion on the basis of diagnosis",
+      "evpt": "Os critérios de acesso e a análise de recusas evitam exclusão automática pela PPB ou autolesão?",
+      "even": "Do access criteria and review of refusals avoid automatic exclusion because of BPD or self-harm?",
+      "src": [
+        "NICE-CG78"
+      ]
+    },
+    {
+      "id": "A10",
+      "pt": "Responsabilidade e revisão das lacunas",
+      "en": "Accountability and gap review",
+      "evpt": "Há responsável, ação e data de revisão para lacunas identificadas? Critério proposto pelo Âncora.",
+      "even": "Are an owner, action and review date assigned to identified gaps? Proposed Anchor criterion.",
+      "src": [
+        "PROJECT"
+      ]
+    }
+  ]
+}

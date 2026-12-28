@@ -1,0 +1,46 @@
+# Auditoria de processos de cuidados: versão 0.1
+
+Instrumento proposto para melhoria organizacional, não validado. Não certifica conformidade, eficácia clínica, negligência, responsabilidade jurídica ou risco individual.
+
+## Modo de utilização
+
+Define o serviço, período, unidade de análise e fontes documentais antes de avaliar. Recolhe apenas dados agregados e anónimos; a amostragem, exclusões e limitações devem ser descritas. Não uses registos identificáveis neste repositório. Para cada item, regista evidência, ação, responsável e data para revisão no sistema interno autorizado.
+
+| Código | Estado | Definição operacional |
+|---|---|---|
+| yes | Verificado | Evidência suficiente para o critério e âmbito definidos. |
+| partial | Parcial | Evidência incompleta ou implementação inconsistente. |
+| no | Não demonstrado | Evidência insuficiente após verificação definida; não equivale automaticamente a ausência do processo. |
+| unknown | Por avaliar | Não foi feita verificação suficiente. |
+| na | Não aplicável | Justificar a exclusão, sem a confundir com dados em falta. |
+
+## Lista de verificação
+
+| ID | Processo | Evidência a procurar | Fonte | Estado |
+|---|---|---|---|---|
+| A01 | Plano de cuidados documentado e centrado na pessoa | Existe uma versão datada e os objetivos acordados estão identificados? | APA-2024, NICE-CG78 | unknown |
+| A02 | Informação clara sobre diagnóstico e tratamento | Há registo de discussão colaborativa e de oportunidades para esclarecimento? | APA-2024 | unknown |
+| A03 | Plano de crise preparado em colaboração | Regista sinais ou precipitantes individualizados, estratégias e contactos? | NICE-CG78 | unknown |
+| A04 | Acesso ao apoio e continuidade dos cuidados | Estão claros o serviço responsável, os contactos fora de horas e a transição entre serviços? | NICE-CG78 | unknown |
+| A05 | Rede de apoio, consentimento e limites | A pessoa pôde escolher quem envolver e delimitar a partilha de informação? | NICE-CG78, UN-CRPD12 | unknown |
+| A06 | Acesso a psicoterapia estruturada | Existe proposta ou encaminhamento documentado, com barreiras e alternativas discutidas? | APA-2024 | unknown |
+| A07 | Revisão após crise | Está prevista revisão com a pessoa, atualização do plano e seguimento acordado? | NICE-CG78 | unknown |
+| A08 | Apoio ao exercício da vontade e dos direitos | Existe acesso à informação sobre apoio à decisão e mecanismos legais locais? | WHO-QR, UN-CRPD12 | unknown |
+| A09 | Ausência de exclusão automática pelo diagnóstico | Os critérios de acesso e a análise de recusas evitam exclusão automática pela PPB ou autolesão? | NICE-CG78 | unknown |
+| A10 | Responsabilidade e revisão das lacunas | Há responsável, ação e data de revisão para lacunas identificadas? Critério proposto pelo Âncora. | PROJECT | unknown |
+
+PROJECT identifica um elemento proposto pelo Âncora. Os outros códigos remetem para o [registo de fontes](../../registry/sources.csv), que não é um guia integral.
+
+## Indicadores para um piloto
+
+Proposta de avaliação, não resultados medidos. Para cada indicador, apresentar numerador, denominador, período e contagem de observações sem informação; não excluir silenciosamente dados em falta.
+
+| Indicador proposto | Numerador | Denominador |
+|---|---|---|
+| Plano de crise documentado | Registos elegíveis com plano datado e colaborativo identificável | Todos os registos elegíveis revistos |
+| Revisão após crise | Episódios elegíveis com revisão documentada | Todos os episódios elegíveis revistos |
+| Preferências e rede de apoio | Registos elegíveis com preferências e limites de partilha discutidos | Todos os registos elegíveis revistos |
+
+Não comparar serviços sem definições, amostras e contextos equivalentes. Não transformar contagens da lista numa pontuação global. Avaliar também utilidade, acessibilidade e possíveis efeitos adversos com pessoas com experiência vivida.
+
+Esta metodologia deve passar por avaliação ética, revisão clínica e jurídica e coprodução antes de um piloto real.
