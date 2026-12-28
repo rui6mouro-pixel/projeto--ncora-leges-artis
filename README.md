@@ -6,7 +6,7 @@ Iniciativa de Rui P. Ribeiro, autor de *Fragmentados: Uma Âncora para a Realida
 
 The project aims to bridge evidence, mental health rights and everyday care, starting with borderline personality disorder (BPD).
 
-**Estado / Status:** versão 0.2.0, proposta em desenvolvimento. Sem validação clínica independente, piloto, resultados de eficácia ou certificação. Sem recolha de dados clínicos. Não é serviço de emergência, consulta, instrumento diagnóstico ou parecer jurídico.
+**Estado / Status:** versão 0.2.1, proposta em desenvolvimento. Sem validação clínica independente, piloto, resultados de eficácia ou certificação. Sem recolha de dados clínicos. Não é serviço de emergência, consulta, instrumento diagnóstico ou parecer jurídico.
 
 ## Recursos em português
 
@@ -39,10 +39,10 @@ The bilingual interface includes a printable worksheet, post-crisis review, righ
 Para usar localmente / To run locally:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://localhost:8000/` (Português) or `http://localhost:8000/en/` (English). The site also works by opening `index.html` on a local copy. No external scripts, fonts, accounts or tracking are included. GitHub Pages deployment is not assumed to be configured.
+Open `http://localhost:8000/` (Português) or `http://localhost:8000/en/` (English). Não colocar ficheiros privados na pasta servida. / Do not place private files in the served directory. The site also works by opening `index.html` on a local copy. No external scripts, fonts, accounts or tracking are included. GitHub Pages deployment is not assumed to be configured.
 
 ## Fundamento / Evidence
 

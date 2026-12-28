@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 · 2026-12-28
+
+- Fix CSS cascade revealed by the first real-browser test: printed version and privacy notices must remain visible.
+- Bind the optional local preview server to loopback; explicitly prohibit private files in the served directory.
+- Add contributor review checklist and stronger print CSS regression check. No clinical or legal certification.
+
 ## 0.2.0 · 2026-12-28
 
 - Exact source references and limitations for every audit criterion; clarified evidence of participation in A03.

@@ -121,6 +121,7 @@ css = (root / "assets/site.css").read_text(encoding="utf-8")
 for mode in ("plan", "review", "audit"):
     assert f".print-{mode} main .wrap>section:not(#{mode})" in css
 assert "[hidden]{display:none!important}" in css
+assert css.index(".print-note{display:none}") < css.index("@media print{") < css.index(".print-note{display:block")
 with (root / "registry/indicators.csv").open(encoding="utf-8", newline="") as file:
     indicators = list(csv.DictReader(file))
 indicator_ids = {row["id"] for row in indicators}

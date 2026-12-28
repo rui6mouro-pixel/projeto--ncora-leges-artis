@@ -100,7 +100,7 @@ def main():
                         cdp("Emulation.setEmulatedMedia", {"media": "print"})
                         visible = run("return Array.from(document.querySelectorAll('main section')).filter(x=>getComputedStyle(x).display!=='none').map(x=>x.id);")
                         assert visible == [mode], (relative, mode, visible)
-                        assert run("return getComputedStyle(document.querySelector('#" + mode + " .print-note')).display!=='none';")
+                        assert run("return getComputedStyle(document.querySelector('#" + mode + " .print-note')).display!=='none';"), (relative, mode, "missing print notice")
                         cdp("Emulation.setEmulatedMedia", {"media": "screen"})
                         run("window.dispatchEvent(new Event('afterprint'));")
                     print(f"PASS browser: {language}, 4 widths, audit interaction, 3 print sections")
