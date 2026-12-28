@@ -20,6 +20,7 @@ ids = {item["id"] for item in items}
 assert len(ids) == len(items) == 10
 for item in items:
     assert item["pt"] and item["en"] and item["evpt"] and item["even"]
+    assert item["ref"] and item["limit_pt"] and item["limit_en"]
     assert set(item["src"]) <= source_ids | {"PROJECT"}
 
 class Page(HTMLParser):
@@ -83,11 +84,12 @@ for path, lang in [(root / "index.html", "pt-PT"), (root / "en/index.html", "en-
         code = "pt" if lang == "pt-PT" else "en"
         assert f'<label for="{item["id"]}">{item[code]}</label>' in html, item["id"]
         assert item["ev" + code] in unescape(html), item["id"]
+        assert item["ref"] in unescape(html) and item["limit_" + code] in unescape(html), item["id"]
     assert set(p.audit) == ids and p.labels >= ids
     assert source_ids <= p.ids and "#main" in p.links
     assert {"review", "pilot"} <= p.ids and {"#review", "#pilot"} <= set(p.links)
     code = "pt" if lang == "pt-PT" else "en"
-    for resource in [f"toolkit/{code}/revisao-pos-crise.md", f"toolkit/{code}/piloto.md", f"toolkit/{code}/direitos-portugal.md", f"toolkit/{code}/revisao-independente.md", "registry/indicators.csv", "registry/pilot-counts-template.csv"]:
+    for resource in [f"toolkit/{code}/revisao-pos-crise.md", f"toolkit/{code}/piloto.md", f"toolkit/{code}/direitos-portugal.md", f"toolkit/{code}/revisao-independente.md", f"toolkit/{code}/registo-acoes.md", "registry/audit-actions-template.csv", "registry/indicators.csv", "registry/pilot-counts-template.csv"]:
         assert any(link.endswith(resource) for link in p.links), resource
     for statuses in p.audit.values():
         assert set(statuses) == set(registry["statuses"]) and statuses[0] == "unknown"
@@ -102,7 +104,7 @@ for path, page in pages.items():
         if url.fragment and target in pages:
             assert url.fragment in pages[target].ids, f"broken {href}"
 for lang in ["pt", "en"]:
-    for name in ["plano-de-crise", "auditoria", "adaptacao-local", "revisao-pos-crise", "piloto", "direitos-portugal", "revisao-independente"]:
+    for name in ["plano-de-crise", "auditoria", "adaptacao-local", "revisao-pos-crise", "piloto", "direitos-portugal", "revisao-independente", "registo-acoes"]:
         assert (root / f"toolkit/{lang}/{name}.md").is_file()
     body = (root / f"toolkit/{lang}/auditoria.md").read_text(encoding="utf-8")
     assert all(f"| {ident} |" in body for ident in ids)
@@ -127,6 +129,14 @@ for row in indicators:
     assert row["audit_item"] in ids
     assert row["unit"] in {"people", "episodes", "gaps"}
     assert all(row[field] for field in ("label_pt", "label_en", "numerator_pt", "numerator_en", "denominator_pt", "denominator_en"))
+for code in ("pt", "en"):
+    body = (root / f"toolkit/{code}/auditoria.md").read_text(encoding="utf-8")
+    for row in indicators:
+        assert f'| {row["id"]} | {row["label_" + code]} | {row["numerator_" + code]} | {row["denominator_" + code]} |' in body
+with (root / "registry/audit-actions-template.csv").open(encoding="utf-8", newline="") as file:
+    actions = list(csv.DictReader(file))
+assert len(actions) == len(ids) and {row["item_id"] for row in actions} == ids
+assert all(row["status"] == "unknown" and all(not value for key, value in row.items() if key not in {"item_id", "status"}) for row in actions)
 with (root / "registry/pilot-counts-template.csv").open(encoding="utf-8", newline="") as file:
     counts = list(csv.DictReader(file))
 assert len(counts) == len(indicators)
@@ -143,10 +153,15 @@ synthetic = header + "".join(ident + (",10,6,2,2\n" if n == 0 else ",0,0,0,0\n")
 results = pilot.validate(io.StringIO(synthetic), definitions)
 out = io.StringIO()
 pilot.report(results, definitions, "en", out)
-assert "60.0%" in out.getvalue() and "N/A" in out.getvalue()
+assert "60.0% | 80.0% | 60.0%–80.0%" in out.getvalue() and "N/A" in out.getvalue()
 out = io.StringIO()
 pilot.report(results, definitions, "pt", out)
-assert "Proporção documentada" in out.getvalue()
+assert "Proporção documentada" in out.getvalue() and "Cobertura" in out.getvalue()
+all_unknown = header + "".join(ident + ",10,0,0,10\n" for ident in definitions)
+unknown_results = pilot.validate(io.StringIO(all_unknown), definitions)
+out = io.StringIO()
+pilot.report(unknown_results, definitions, "en", out)
+assert "0.0% | 0.0% | 0.0%–100.0%" in out.getvalue()
 for invalid in [synthetic.replace(",10,6,2,2", ",10,9,2,2"), synthetic.replace(",10,6,2,2", ",10,,2,2"), synthetic.replace(",10,6,2,2", ",-10,6,2,2"), synthetic.replace("I01,", "I02,")]:
     try:
         pilot.validate(io.StringIO(invalid), definitions)
@@ -156,4 +171,4 @@ for invalid in [synthetic.replace(",10,6,2,2", ",10,9,2,2"), synthetic.replace("
         raise AssertionError("Invalid aggregate input accepted")
 js = (root / "assets/audit.js").read_text(encoding="utf-8")
 assert all(word not in js for word in ["fetch(", "XMLHttpRequest", "localStorage", "sessionStorage", "sendBeacon"])
-print("PASS: 2 languages, 9 traceable sources, 10 matched audit items, HTML and Markdown links, audit labels, print isolation and templates, 5 bilingual pilot indicators, aggregate template and report validation, no data transmission APIs")
+print("PASS: 2 languages, 9 traceable sources, 10 matched audit items, HTML and Markdown links, audit labels and exact references, print isolation, action template and worksheet links, 5 bilingual pilot indicators, aligned aggregate definitions, report coverage and bounds, no data transmission APIs")

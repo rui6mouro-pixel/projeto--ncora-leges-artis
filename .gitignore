@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 *.local
+# Keep completed institutional files outside this repository.
+private/
+*.private.csv

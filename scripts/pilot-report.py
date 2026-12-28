@@ -41,8 +41,8 @@ def validate(file, indicators):
 
 def report(results, indicators, language, output):
     labels = {
-        "pt": ["Indicador", "Elegíveis", "Positivos", "Negativos", "Desconhecidos", "Proporção documentada"],
-        "en": ["Indicator", "Eligible", "Positive", "Negative", "Unknown", "Documented proportion"],
+        "pt": ["Indicador", "Elegíveis", "Positivos", "Negativos", "Desconhecidos", "Proporção documentada", "Cobertura", "Intervalo possível"],
+        "en": ["Indicator", "Eligible", "Positive", "Negative", "Unknown", "Documented proportion", "Coverage", "Possible range"],
     }
     print(" | ".join(labels[language]), file=output)
     for ident, indicator in indicators.items():
@@ -52,10 +52,15 @@ def report(results, indicators, language, output):
             print(f"{name} | " + ("Por preencher" if language == "pt" else "Not entered"), file=output)
             continue
         eligible, positive, negative, unknown = counts
-        rate = f"{positive / eligible:.1%}" if eligible else "N/A"
-        print(f"{name} | {eligible} | {positive} | {negative} | {unknown} | {rate}", file=output)
-    print("Medida documental, não eficácia clínica. Rever privacidade antes de divulgar." if language == "pt"
-          else "Documentation measure, not clinical effectiveness. Review privacy before release.", file=output)
+        if eligible:
+            rate = f"{positive / eligible:.1%}"
+            coverage = f"{(positive + negative) / eligible:.1%}"
+            bounds = f"{positive / eligible:.1%}–{(positive + unknown) / eligible:.1%}"
+        else:
+            rate = coverage = bounds = "N/A"
+        print(f"{name} | {eligible} | {positive} | {negative} | {unknown} | {rate} | {coverage} | {bounds}", file=output)
+    print("Medida documental, não eficácia clínica. Intervalo aritmético, não intervalo de confiança. Rever privacidade antes de divulgar." if language == "pt"
+          else "Documentation measure, not clinical effectiveness. Arithmetic range, not a confidence interval. Review privacy before release.", file=output)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

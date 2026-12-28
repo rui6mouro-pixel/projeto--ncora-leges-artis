@@ -72,6 +72,6 @@ ___________________________________________________________________
 
 - NICE CG78, 1.3.2.1, 1.3.7.1, 1.3.7.4: https://www.nice.org.uk/guidance/cg78/chapter/Recommendations
 - APA, 2024, resumo oficial: https://www.psychiatry.org/news-room/news-releases/updated-borderline-personality-disorder-guideline
-- WHO QualityRights: https://www.who.int/publications/i/item/who-qualityrights-guidance-and-training-tools/
+- WHO QualityRights: https://www.who.int/publications/i/item/9789241516761
 
 Os campos são propostas do projeto, informadas pelas fontes indicadas, e não transcrição de um instrumento validado.

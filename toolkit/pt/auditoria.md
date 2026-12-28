@@ -1,4 +1,4 @@
-# Auditoria de processos de cuidados: versão 0.1
+# Auditoria de processos de cuidados: versão 0.2
 
 Instrumento proposto para melhoria organizacional, não validado. Não certifica conformidade, eficácia clínica, negligência, responsabilidade jurídica ou risco individual.
 
@@ -20,7 +20,7 @@ Define o serviço, período, unidade de análise e fontes documentais antes de a
 |---|---|---|---|---|
 | A01 | Plano de cuidados documentado e centrado na pessoa | Existe uma versão datada e os objetivos acordados estão identificados? | APA-2024, NICE-CG78 | unknown |
 | A02 | Informação clara sobre diagnóstico e tratamento | Há registo de discussão colaborativa e de oportunidades para esclarecimento? | APA-2024 | unknown |
-| A03 | Plano de crise preparado em colaboração | Regista sinais ou precipitantes individualizados, estratégias e contactos? | NICE-CG78 | unknown |
+| A03 | Plano de crise preparado em colaboração | Há evidência de participação e de registo individualizado de sinais ou precipitantes, estratégias e contactos? | NICE-CG78 | unknown |
 | A04 | Acesso ao apoio e continuidade dos cuidados | Estão claros o serviço responsável, os contactos fora de horas e a transição entre serviços? | NICE-CG78 | unknown |
 | A05 | Rede de apoio, consentimento e limites | A pessoa pôde escolher quem envolver e delimitar a partilha de informação? | NICE-CG78, UN-CRPD12 | unknown |
 | A06 | Acesso a psicoterapia estruturada | Existe proposta ou encaminhamento documentado, com barreiras e alternativas discutidas? | APA-2024 | unknown |
@@ -35,14 +35,20 @@ PROJECT identifica um elemento proposto pelo Âncora. Os outros códigos remetem
 
 Proposta de avaliação, não resultados medidos. Para cada indicador, apresentar numerador, denominador, período e contagem de observações sem informação; não excluir silenciosamente dados em falta.
 
-| Indicador proposto | Numerador | Denominador |
-|---|---|---|
-| Plano de crise documentado | Registos elegíveis com plano datado e colaborativo identificável | Todos os registos elegíveis revistos |
-| Revisão após crise | Episódios elegíveis com revisão documentada | Todos os episódios elegíveis revistos |
-| Preferências e rede de apoio | Registos elegíveis com preferências e limites de partilha discutidos | Todos os registos elegíveis revistos |
+| ID | Indicador proposto | Numerador | Denominador |
+|---|---|---|---|
+| I01 | Plano de crise colaborativo documentado | Pessoas elegíveis com plano datado e participação documentada | Pessoas elegíveis revistas no período |
+| I02 | Revisão após crise documentada | Episódios elegíveis com revisão colaborativa realizada e documentada até ao corte | Episódios elegíveis revistos no período |
+| I03 | Preferências e rede de apoio discutidas | Pessoas elegíveis com discussão documentada de preferências e limites de partilha (inclui opção de não envolver terceiros) | Pessoas elegíveis revistas no período |
+| I04 | Seguimento após crise acordado | Episódios elegíveis com responsável e data ou condição de seguimento documentados até ao corte | Episódios elegíveis revistos no período |
+| I05 | Lacunas com ação e responsável | Lacunas identificadas com ação, responsável e data de revisão documentados | Lacunas identificadas no âmbito e período definidos |
 
 Não comparar serviços sem definições, amostras e contextos equivalentes. Não transformar contagens da lista numa pontuação global. Avaliar também utilidade, acessibilidade e possíveis efeitos adversos com pessoas com experiência vivida.
 
 Esta metodologia deve passar por avaliação ética, revisão clínica e jurídica e coprodução antes de um piloto real.
 
 Para operacionalizar a recolha, consultar o [protocolo de piloto](piloto.md), o [registo de indicadores](../../registry/indicators.csv) e o [modelo vazio de contagens agregadas](../../registry/pilot-counts-template.csv). Não incluir dados reais no repositório.
+
+## Ações de melhoria
+
+Usar o [registo de ações](registo-acoes.md) para passar da avaliação à decisão, sem criar uma pontuação global. As referências exatas e limites de cada item estão no [registo de critérios](../../registry/audit-items.json).

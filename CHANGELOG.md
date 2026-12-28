@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 · 2026-12-28
+
+- Exact source references and limitations for every audit criterion; clarified evidence of participation in A03.
+- All five indicators aligned across both audit guides and the data register; I02 explicitly distinguishes a completed review from an arranged one.
+- Added private action register and empty audit-action CSV template; improve and reassess without a composite rating.
+- Aggregate report now distinguishes documented proportions, coverage and arithmetic bounds from unknown observations.
+- Browser smoke-test script for responsive layout, interaction and print isolation using local ChromeDriver; CI configured to require it. Human accessibility, clinical and legal review remain outstanding.
+
 ## 0.1.2 · 2026-12-28
 
 - Dedicated Portugal rights guide in PT/EN with legal distinctions and official registration reference.
