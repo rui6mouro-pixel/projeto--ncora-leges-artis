@@ -44,3 +44,5 @@ Proposta de avaliação, não resultados medidos. Para cada indicador, apresenta
 Não comparar serviços sem definições, amostras e contextos equivalentes. Não transformar contagens da lista numa pontuação global. Avaliar também utilidade, acessibilidade e possíveis efeitos adversos com pessoas com experiência vivida.
 
 Esta metodologia deve passar por avaliação ética, revisão clínica e jurídica e coprodução antes de um piloto real.
+
+Para operacionalizar a recolha, consultar o [protocolo de piloto](piloto.md), o [registo de indicadores](../../registry/indicators.csv) e o [modelo vazio de contagens agregadas](../../registry/pilot-counts-template.csv). Não incluir dados reais no repositório.

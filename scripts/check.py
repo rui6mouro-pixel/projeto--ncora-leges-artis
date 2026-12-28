@@ -3,6 +3,8 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import csv
 import json
+import importlib.util
+import io
 
 root = Path(__file__).resolve().parents[1]
 registry = json.loads((root / "registry/audit-items.json").read_text(encoding="utf-8"))
@@ -67,6 +69,10 @@ for path, lang in [(root / "index.html", "pt-PT"), (root / "en/index.html", "en-
     assert p.lang == lang and p.h1 == 1 and p.main == 1
     assert set(p.audit) == ids and p.labels >= ids
     assert source_ids <= p.ids and "#main" in p.links
+    assert {"review", "pilot"} <= p.ids and {"#review", "#pilot"} <= set(p.links)
+    code = "pt" if lang == "pt-PT" else "en"
+    for resource in [f"toolkit/{code}/revisao-pos-crise.md", f"toolkit/{code}/piloto.md", "registry/indicators.csv", "registry/pilot-counts-template.csv"]:
+        assert any(link.endswith(resource) for link in p.links), resource
     for statuses in p.audit.values():
         assert set(statuses) == set(registry["statuses"]) and statuses[0] == "unknown"
 for path, page in pages.items():
@@ -80,10 +86,45 @@ for path, page in pages.items():
         if url.fragment and target in pages:
             assert url.fragment in pages[target].ids, f"broken {href}"
 for lang in ["pt", "en"]:
-    for name in ["plano-de-crise", "auditoria", "adaptacao-local"]:
+    for name in ["plano-de-crise", "auditoria", "adaptacao-local", "revisao-pos-crise", "piloto"]:
         assert (root / f"toolkit/{lang}/{name}.md").is_file()
     body = (root / f"toolkit/{lang}/auditoria.md").read_text(encoding="utf-8")
     assert all(f"| {ident} |" in body for ident in ids)
+with (root / "registry/indicators.csv").open(encoding="utf-8", newline="") as file:
+    indicators = list(csv.DictReader(file))
+indicator_ids = {row["id"] for row in indicators}
+assert len(indicator_ids) == len(indicators) == 5
+for row in indicators:
+    assert row["audit_item"] in ids
+    assert row["unit"] in {"people", "episodes", "gaps"}
+    assert all(row[field] for field in ("label_pt", "label_en", "numerator_pt", "numerator_en", "denominator_pt", "denominator_en"))
+with (root / "registry/pilot-counts-template.csv").open(encoding="utf-8", newline="") as file:
+    counts = list(csv.DictReader(file))
+assert len(counts) == len(indicators)
+assert {row["indicator_id"] for row in counts} == indicator_ids
+assert all(not row[field] for row in counts for field in ("eligible", "positive", "negative", "unknown"))
+spec = importlib.util.spec_from_file_location("pilot_report", root / "scripts/pilot-report.py")
+pilot = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pilot)
+definitions = pilot.load_indicators()
+header = ",".join(pilot.FIELDS) + "\n"
+empty = header + "".join(ident + ",,,,\n" for ident in definitions)
+assert all(value is None for value in pilot.validate(io.StringIO(empty), definitions).values())
+synthetic = header + "".join(ident + (",10,6,2,2\n" if n == 0 else ",0,0,0,0\n") for n, ident in enumerate(definitions))
+results = pilot.validate(io.StringIO(synthetic), definitions)
+out = io.StringIO()
+pilot.report(results, definitions, "en", out)
+assert "60.0%" in out.getvalue() and "N/A" in out.getvalue()
+out = io.StringIO()
+pilot.report(results, definitions, "pt", out)
+assert "Proporção documentada" in out.getvalue()
+for invalid in [synthetic.replace(",10,6,2,2", ",10,9,2,2"), synthetic.replace(",10,6,2,2", ",10,,2,2"), synthetic.replace(",10,6,2,2", ",-10,6,2,2"), synthetic.replace("I01,", "I02,")]:
+    try:
+        pilot.validate(io.StringIO(invalid), definitions)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid aggregate input accepted")
 js = (root / "assets/audit.js").read_text(encoding="utf-8")
 assert all(word not in js for word in ["fetch(", "XMLHttpRequest", "localStorage", "sessionStorage", "sendBeacon"])
-print("PASS: 2 languages, 8 traceable sources, 10 matched audit items, local links, templates, no data transmission APIs")
+print("PASS: 2 languages, 8 traceable sources, 10 matched audit items, local links, templates, 5 bilingual pilot indicators, aggregate template and report validation, no data transmission APIs")

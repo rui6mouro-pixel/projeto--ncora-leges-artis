@@ -27,6 +27,12 @@ Não foram identificados resultados próprios do projeto. Antes de um piloto: de
 
 No project-specific results are established. Before a pilot: define objectives, participants and eligibility, consent, ethical and data-protection review, adverse-event reporting and analysis, metrics and denominators; obtain review by people with lived experience and local clinical and legal professionals. Any study requires applicable approvals.
 
+## Indicadores e limites / Indicators and limitations
+
+O [registo de indicadores](registry/indicators.csv) define medidas documentais propostas, não resultados clínicos. O [protocolo de viabilidade](toolkit/pt/piloto.md) distingue a simulação de uma intervenção com pessoas reais. Qualquer divulgação de dados agregados exige revisão de privacidade; os dados reais ficam fora deste repositório.
+
+The [indicator register](registry/indicators.csv) defines proposed documentation measures, not clinical outcomes. The [feasibility protocol](toolkit/en/piloto.md) distinguishes simulation from work involving real people. Review privacy before releasing aggregates; real data stays outside this repository.
+
 ## Versões / Versions
 
-0.1.0: initial public draft. A next version requires recorded source checks, accessibility checks, independent feedback, and a changelog distinguishing proposed, tested and validated functionality. No clinical certification is claimed.
+0.1.0: initial development draft. 0.1.1: post-crisis review, feasibility protocol and aggregate indicator definitions. A next version requires recorded source checks, accessibility checks, independent feedback, and a changelog distinguishing proposed, tested and validated functionality. No clinical certification is claimed.

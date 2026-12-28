@@ -44,3 +44,5 @@ Evaluation proposal, not measured results. For every indicator report numerator,
 Do not compare services without equivalent definitions, samples and contexts. Do not convert checklist counts into a composite score. Also assess usefulness, accessibility and potential adverse effects with people with lived experience.
 
 This methodology needs ethical assessment, clinical and legal review and co-production before a real pilot.
+
+To operationalise measurement, consult the [pilot protocol](piloto.md), the [indicator register](../../registry/indicators.csv) and [empty aggregate counts template](../../registry/pilot-counts-template.csv). Do not include real data in the repository.

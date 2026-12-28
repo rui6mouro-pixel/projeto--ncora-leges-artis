@@ -6,25 +6,29 @@ Iniciativa de Rui P. Ribeiro, autor de *Fragmentados: Uma Âncora para a Realida
 
 The project aims to bridge evidence, mental health rights and everyday care, starting with borderline personality disorder (BPD).
 
-**Estado / Status:** versão pública 0.1.0, proposta em desenvolvimento. Sem validação clínica independente, piloto, resultados de eficácia ou certificação. Sem recolha de dados clínicos. Não é serviço de emergência, consulta, instrumento diagnóstico ou parecer jurídico.
+**Estado / Status:** versão 0.1.1, proposta em desenvolvimento. Sem validação clínica independente, piloto, resultados de eficácia ou certificação. Sem recolha de dados clínicos. Não é serviço de emergência, consulta, instrumento diagnóstico ou parecer jurídico.
 
 ## Recursos em português
 
 - [Plano de crise: folha de preparação](toolkit/pt/plano-de-crise.md). Para preparar uma conversa e uma versão privada com a equipa.
+- [Revisão após crise](toolkit/pt/revisao-pos-crise.md). Preparar a revisão colaborativa e combinar o seguimento.
+- [Implementação num serviço](toolkit/pt/piloto.md). Protocolo de viabilidade proposto.
 - [Auditoria de processos de cuidados](toolkit/pt/auditoria.md). Lista de verificação, metodologia e indicadores propostos.
 - [Adaptação a um país ou região](toolkit/pt/adaptacao-local.md). Modelo para colaboração internacional.
 
 ## English resources
 
 - [Crisis plan: preparation worksheet](toolkit/en/plano-de-crise.md). Prepare a private, collaborative discussion with a care team.
+- [Post-crisis review](toolkit/en/revisao-pos-crise.md). Prepare a collaborative review and agree follow-up.
+- [Implementation in a service](toolkit/en/piloto.md). Proposed feasibility protocol.
 - [Care process review](toolkit/en/auditoria.md). Checklist, methodology and proposed indicators.
 - [Country or regional adaptation](toolkit/en/adaptacao-local.md). Template for international collaboration.
 
 ## Sítio interativo / Interactive site
 
-A interface bilingue inclui a folha imprimível, informação sobre direitos, um verificador interativo dos processos de cuidados e exportação local CSV.
+A interface bilingue inclui a folha imprimível, revisão após crise, informação sobre direitos, verificador interativo dos processos de cuidados, exportação local CSV e recursos para um piloto.
 
-The bilingual interface includes a printable worksheet, rights information, an interactive care process checklist and local CSV export.
+The bilingual interface includes a printable worksheet, post-crisis review, rights information, an interactive care process checklist, local CSV export and resources for a pilot.
 
 Para usar localmente / To run locally:
 
@@ -37,6 +41,8 @@ Open `http://localhost:8000/` (Português) or `http://localhost:8000/en/` (Engli
 ## Fundamento / Evidence
 
 - [Registo estruturado de fontes / Structured source register](registry/sources.csv)
+- [Registo de indicadores de viabilidade / Feasibility indicator register](registry/indicators.csv)
+- [Modelo vazio de contagens / Empty aggregate counts template](registry/pilot-counts-template.csv) e [verificador local / local validator](scripts/pilot-report.py)
 - [Itens de auditoria em formato reutilizável / Machine-readable audit items](registry/audit-items.json)
 - [Posição, método e limites / Scope, method and limitations](GOVERNANCE.md)
 - [Contribuir / Contribute](CONTRIBUTING.md)
