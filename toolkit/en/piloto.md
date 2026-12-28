@@ -18,6 +18,8 @@ Is it feasible to integrate collaborative crisis planning, post-crisis review an
 
 Adapt the pathway to existing services; Anchor must not create a parallel urgent response system. The service remains responsible for care. The team should establish a way to report problems and specify in advance who may stop the pilot because of risk, privacy breaches or excessive burden.
 
+Before stage 4, document the review using the [independent review worksheet](revisao-independente.md), including fictional simulations and resolution of critical failures.
+
 ## Prepare measurement
 
 1. Define the eligible population, period, counting rule, internal source and cut-off before collection. Distinguish people from crisis episodes.

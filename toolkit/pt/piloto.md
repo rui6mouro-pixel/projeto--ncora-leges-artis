@@ -18,6 +18,8 @@
 
 Adapta o circuito aos serviços existentes; o Âncora não deve criar um circuito de resposta urgente paralelo. O serviço mantém a responsabilidade pelos cuidados. A equipa deve estabelecer uma via para comunicar problemas e definir previamente quem pode suspender o piloto por risco, violação de privacidade ou sobrecarga.
 
+Antes da fase 4, registar a revisão utilizando a [ficha de revisão independente](revisao-independente.md), incluindo simulações fictícias e resolução de falhas críticas.
+
 ## Preparar a medição
 
 1. Definir o universo elegível, período, regra de contagem, fonte interna e data de corte antes da recolha. Distinguir pessoas de episódios de crise.

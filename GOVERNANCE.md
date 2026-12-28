@@ -33,6 +33,10 @@ O [registo de indicadores](registry/indicators.csv) define medidas documentais p
 
 The [indicator register](registry/indicators.csv) defines proposed documentation measures, not clinical outcomes. The [feasibility protocol](toolkit/en/piloto.md) distinguishes simulation from work involving real people. Review privacy before releasing aggregates; real data stays outside this repository.
 
+## Revisão independente / Independent review
+
+A [ficha de revisão independente](toolkit/pt/revisao-independente.md) destina-se a registar verificações, problemas e divergências nas áreas de experiência vivida, clínica, lei, acessibilidade, privacidade e método. Antes de envolver pessoas reais, executar simulações fictícias e resolver falhas críticas. / The [independent review worksheet](toolkit/en/revisao-independente.md) records verification and unresolved issues. Conduct fictional simulations before involving real people.
+
 ## Versões / Versions
 
-0.1.0: initial development draft. 0.1.1: post-crisis review, feasibility protocol and aggregate indicator definitions. A next version requires recorded source checks, accessibility checks, independent feedback, and a changelog distinguishing proposed, tested and validated functionality. No clinical certification is claimed.
+0.1.0: initial development draft. 0.1.1: post-crisis review, feasibility protocol and aggregate indicator definitions. 0.1.2: dedicated Portuguese rights resource, independent review worksheet, printable post-crisis worksheet and print isolation. A next version requires recorded source checks, accessibility checks, independent feedback, and a changelog distinguishing proposed, tested and validated functionality. No clinical certification is claimed.

@@ -21,11 +21,12 @@
   });
   document.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => {
     const section = b.dataset.print;
-    if (!["plan", "audit"].includes(section)) return;
-    document.body.classList.remove("print-plan", "print-audit");
+    if (!["plan", "review", "audit"].includes(section)) return;
+    document.body.classList.remove("print-plan", "print-review", "print-audit");
     document.body.classList.add("print-" + section);
     window.print();
   }));
-  window.addEventListener("afterprint", () => document.body.classList.remove("print-plan", "print-audit"));
+  window.addEventListener("afterprint", () => document.body.classList.remove("print-plan", "print-review", "print-audit"));
   refresh();
+  document.querySelectorAll(".requires-js").forEach(el => { el.hidden = false; });
 })();

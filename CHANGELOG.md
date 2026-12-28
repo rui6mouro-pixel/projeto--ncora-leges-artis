@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 · 2026-12-28
+
+- Dedicated Portugal rights guide in PT/EN with legal distinctions and official registration reference.
+- Independent review and fictional scenario worksheet in both languages.
+- Printable post-crisis worksheet; selected-section print isolation; emergency and privacy notices retained on paper.
+- Audit state definitions visible in the interface; dynamic controls hidden when JavaScript is unavailable.
+- Stronger structural, link and simulated interaction tests. No independent clinical/legal review or real pilot claimed.
+
 ## 0.1.1 · 2026-12-28
 
 - Bilingual collaborative post-crisis review worksheet and follow-up action table.

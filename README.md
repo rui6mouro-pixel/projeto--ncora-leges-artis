@@ -6,7 +6,7 @@ Iniciativa de Rui P. Ribeiro, autor de *Fragmentados: Uma Âncora para a Realida
 
 The project aims to bridge evidence, mental health rights and everyday care, starting with borderline personality disorder (BPD).
 
-**Estado / Status:** versão 0.1.1, proposta em desenvolvimento. Sem validação clínica independente, piloto, resultados de eficácia ou certificação. Sem recolha de dados clínicos. Não é serviço de emergência, consulta, instrumento diagnóstico ou parecer jurídico.
+**Estado / Status:** versão 0.1.2, proposta em desenvolvimento. Sem validação clínica independente, piloto, resultados de eficácia ou certificação. Sem recolha de dados clínicos. Não é serviço de emergência, consulta, instrumento diagnóstico ou parecer jurídico.
 
 ## Recursos em português
 
@@ -14,6 +14,8 @@ The project aims to bridge evidence, mental health rights and everyday care, sta
 - [Revisão após crise](toolkit/pt/revisao-pos-crise.md). Preparar a revisão colaborativa e combinar o seguimento.
 - [Implementação num serviço](toolkit/pt/piloto.md). Protocolo de viabilidade proposto.
 - [Auditoria de processos de cuidados](toolkit/pt/auditoria.md). Lista de verificação, metodologia e indicadores propostos.
+- [Direitos em Portugal](toolkit/pt/direitos-portugal.md). Pessoa de confiança, DAV e procurador de cuidados de saúde.
+- [Revisão independente](toolkit/pt/revisao-independente.md). Ficha de verificação e simulação sem dados reais.
 - [Adaptação a um país ou região](toolkit/pt/adaptacao-local.md). Modelo para colaboração internacional.
 
 ## English resources
@@ -22,6 +24,8 @@ The project aims to bridge evidence, mental health rights and everyday care, sta
 - [Post-crisis review](toolkit/en/revisao-pos-crise.md). Prepare a collaborative review and agree follow-up.
 - [Implementation in a service](toolkit/en/piloto.md). Proposed feasibility protocol.
 - [Care process review](toolkit/en/auditoria.md). Checklist, methodology and proposed indicators.
+- [Rights in Portugal](toolkit/en/direitos-portugal.md). Trusted person, advance directive and healthcare proxy.
+- [Independent review](toolkit/en/revisao-independente.md). Review worksheet and fictional simulation.
 - [Country or regional adaptation](toolkit/en/adaptacao-local.md). Template for international collaboration.
 
 ## Sítio interativo / Interactive site
@@ -56,9 +60,10 @@ The book is the editorial starting point, not a clinical guideline. Structural d
 
 ```sh
 python3 scripts/check.py
+node scripts/check-audit.cjs
 ```
 
-O verificador testa estrutura, navegação local, correspondência do conteúdo bilingue e consistência dos identificadores das fontes. Não certifica acessibilidade ou segurança clínica.
+Os testes verificam estrutura, navegação local, correspondência bilingue, consistência das fontes e comportamento JavaScript em DOM simulado. Não substituem a inspeção visual, testes com tecnologias de apoio, revisão clínica ou jurídica.
 
 A implementação anterior de leitura pública encontra-se em [PHDA-PORTUGAL-/ancora](https://github.com/rui6mouro-pixel/PHDA-PORTUGAL-/tree/main/ancora). Este repositório é a fonte de manutenção do **kit operacional Âncora**, enquanto a leitura editorial existente mantém a sua finalidade original.
 
