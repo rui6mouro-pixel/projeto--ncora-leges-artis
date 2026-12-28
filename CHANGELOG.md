@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 · 2026-12-28
+
+- Restrict page resource and connection policy; avoid sending referrer information to external sites. No guarantees about hosting/browser logging.
+- Browser tests extended to keyboard skip navigation, real local CSV generation, native PDF output and JavaScript-disabled static access.
+- Version 0.2.1 passed the real Chrome tests after the print CSS correction. Independent accessibility, clinical and legal review remains outstanding.
+
 ## 0.2.1 · 2026-12-28
 
 - Fix CSS cascade revealed by the first real-browser test: printed version and privacy notices must remain visible.

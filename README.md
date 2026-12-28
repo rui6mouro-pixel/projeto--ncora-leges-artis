@@ -6,7 +6,7 @@ Iniciativa de Rui P. Ribeiro, autor de *Fragmentados: Uma Âncora para a Realida
 
 The project aims to bridge evidence, mental health rights and everyday care, starting with borderline personality disorder (BPD).
 
-**Estado / Status:** versão 0.2.1, proposta em desenvolvimento. Sem validação clínica independente, piloto, resultados de eficácia ou certificação. Sem recolha de dados clínicos. Não é serviço de emergência, consulta, instrumento diagnóstico ou parecer jurídico.
+**Estado / Status:** versão 0.2.2, proposta em desenvolvimento. Sem validação clínica independente, piloto, resultados de eficácia ou certificação. Sem recolha de dados clínicos. Não é serviço de emergência, consulta, instrumento diagnóstico ou parecer jurídico.
 
 ## Recursos em português
 
@@ -67,7 +67,7 @@ node scripts/check-audit.cjs
 python3 scripts/check-browser.py --require
 ```
 
-Os testes verificam estrutura, navegação local, correspondência bilingue, consistência das fontes e comportamento JavaScript em DOM simulado. O verificador de navegador requer Chrome/ChromeDriver e testa larguras de ecrã, controlos e CSS de impressão em execução real. A inspeção visual humana, testes com tecnologias de apoio, revisão clínica e jurídica continuam necessários.
+Os testes verificam estrutura, navegação local, correspondência bilingue, consistência das fontes e comportamento JavaScript em DOM simulado. O verificador de navegador requer Chrome/ChromeDriver e testa larguras de ecrã, teclado, exportação CSV, funcionamento sem JavaScript e saída PDF em execução real. A inspeção visual humana, testes com tecnologias de apoio, revisão clínica e jurídica continuam necessários.
 
 A implementação anterior de leitura pública encontra-se em [PHDA-PORTUGAL-/ancora](https://github.com/rui6mouro-pixel/PHDA-PORTUGAL-/tree/main/ancora). Este repositório é a fonte de manutenção do **kit operacional Âncora**, enquanto a leitura editorial existente mantém a sua finalidade original.
 

@@ -79,6 +79,8 @@ for path, lang in [(root / "index.html", "pt-PT"), (root / "en/index.html", "en-
     pages[path] = p
     assert p.lang == lang and p.h1 == 1 and p.main == 1
     assert p.print_modes == {"plan", "review", "audit"} and p.hidden_js == 6
+    assert "connect-src 'none'" in path.read_text(encoding="utf-8")
+    assert 'name="referrer" content="no-referrer"' in path.read_text(encoding="utf-8")
     html = path.read_text(encoding="utf-8")
     for item in items:
         code = "pt" if lang == "pt-PT" else "en"
